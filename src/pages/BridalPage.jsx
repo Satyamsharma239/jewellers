@@ -1,10 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useRates } from '../context/RatesContext';
 
 export default function BridalPage() {
+  const { rates } = useRates();
   const [weight, setWeight] = useState(30);
   const [purity, setPurity] = useState(0.916);
-  const [rate24k, setRate24k] = useState(7890);
+  const [rate24k, setRate24k] = useState(rates.gold24k);
+
+  useEffect(() => {
+    setRate24k(rates.gold24k);
+  }, [rates.gold24k]);
 
   const estimatedInr =
     weight > 0 && rate24k > 0 ? Math.round(weight * purity * rate24k) : 0;

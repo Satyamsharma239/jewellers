@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CATEGORIES, PIECES } from '../data/jewellery';
+import { CATEGORIES, PIECES, formatApproxPriceRange } from '../data/jewellery';
+import { useRates } from '../context/RatesContext';
 import { useTray } from '../context/TrayContext';
 
 const PURITY_FILTERS = [
@@ -15,6 +16,7 @@ export default function CollectionsPage() {
   const activeCat = searchParams.get('category') || 'all';
   const [purityFilter, setPurityFilter] = useState('all');
   const [query, setQuery] = useState('');
+  const { rates } = useRates();
   const { hasInTray, toggleTrayItem } = useTray();
 
   const filteredPieces = useMemo(() => {
@@ -155,7 +157,7 @@ export default function CollectionsPage() {
 
                       <div className="jewel-card-meta tabular">
                         <span>{piece.weightRange}</span>
-                        <strong>{piece.approxPrice}</strong>
+                        <strong>{formatApproxPriceRange(piece, rates)}</strong>
                       </div>
 
                       <div className="jewel-card-actions">

@@ -13,11 +13,6 @@ export const SHOWROOM_INFO = {
   whatsappHref: 'https://wa.me/919335741363',
   email: 'info@akshatjewellers.in',
   mapsUrl: 'https://maps.google.com/?q=Amarnath+Katra+Azamgarh+Road+Pandeypur+Varanasi',
-  ratesNote: {
-    gold24k: '₹7,890 / g',
-    gold22k: '₹7,230 / g',
-    silver999: '₹94 / g',
-  },
 };
 
 export const CATEGORIES = [
@@ -78,7 +73,6 @@ export const PIECES = [
     categoryLabel: 'Bridal Sets',
     purity: '22K 916 HUID',
     weightRange: '68g - 92g (Set)',
-    approxPrice: 'Approx. ₹5.6L - ₹7.6L',
     finish: 'Antique Gold with Ruby-Tone Stones',
     availability: 'In Stock (Custom Weight in 14 Days)',
     image: '/images/green-velvet-haar.jpg',
@@ -88,8 +82,8 @@ export const PIECES = [
     craftsmanship:
       'Made with soft silk dori and smooth back links so it sits comfortably over a Banarasi saree without catching threads. Stone weight is weighed and deducted before calculating gold value.',
     estimator: {
-      defaultRate: 7230,
-      rateLabel: '22K Gold Rate (₹/g)',
+      rateKey: 'gold22k',
+      rateLabel: '22K Varanasi Rate (₹/g)',
       makingPerGram: 880,
       stoneFlat: 4500,
       builds: [
@@ -113,7 +107,6 @@ export const PIECES = [
     categoryLabel: 'Kundan & Polki',
     purity: '22K Gold Base',
     weightRange: '34g - 48g Net Gold',
-    approxPrice: 'Approx. ₹3.3L - ₹4.5L',
     finish: 'Jadau Setting with Meenakari Back',
     availability: 'Available in Showroom',
     image: '/images/emerald-kundan-set.jpg',
@@ -123,8 +116,8 @@ export const PIECES = [
     craftsmanship:
       'Polki, emerald beads, and lac weights are shown separately from the net 22K gold weight on your bill. Smooth meenakari backing keeps the necklace comfortable on the skin.',
     estimator: {
-      defaultRate: 7230,
-      rateLabel: '22K Gold Rate (₹/g)',
+      rateKey: 'gold22k',
+      rateLabel: '22K Varanasi Rate (₹/g)',
       makingPerGram: 1150,
       stoneFlat: 38500,
       builds: [
@@ -148,7 +141,6 @@ export const PIECES = [
     categoryLabel: 'Bangles & Kadas',
     purity: '22K 916 HUID',
     weightRange: '24g - 38g (Pair)',
-    approxPrice: 'Approx. ₹2.0L - ₹3.2L',
     finish: 'Bright Yellow Gold with Nakshi Engraving',
     availability: 'Sizes 2.2, 2.4, 2.6 Ready',
     image: '/images/gold-bangles.jpg',
@@ -158,8 +150,8 @@ export const PIECES = [
     craftsmanship:
       'Built thick enough to resist bending during daily or festive wear. Fitted with a smooth threaded screw pin for easy opening and secure locking.',
     estimator: {
-      defaultRate: 7230,
-      rateLabel: '22K Gold Rate (₹/g)',
+      rateKey: 'gold22k',
+      rateLabel: '22K Varanasi Rate (₹/g)',
       makingPerGram: 850,
       stoneFlat: 0,
       builds: [
@@ -183,7 +175,6 @@ export const PIECES = [
     categoryLabel: 'Earrings & Jhumkas',
     purity: '22K 916 HUID',
     weightRange: '11g - 16g (Pair)',
-    approxPrice: 'Approx. ₹94,000 - ₹1.35L',
     finish: 'Matte Antique Gold with Pearl Drops',
     availability: 'Available in Showroom',
     image: '/images/jhumka-earrings.jpg',
@@ -193,8 +184,8 @@ export const PIECES = [
     craftsmanship:
       'Balanced weight distribution at the ear stud ensures the jhumkas sit upright without pulling the earlobe during long functions.',
     estimator: {
-      defaultRate: 7230,
-      rateLabel: '22K Gold Rate (₹/g)',
+      rateKey: 'gold22k',
+      rateLabel: '22K Varanasi Rate (₹/g)',
       makingPerGram: 920,
       stoneFlat: 1200,
       builds: [
@@ -218,7 +209,6 @@ export const PIECES = [
     categoryLabel: '18K Diamonds',
     purity: '18K 750 HUID · IGI',
     weightRange: '0.35 ct - 0.80 ct',
-    approxPrice: 'Approx. ₹78,000 - ₹1.45L',
     finish: '18K Yellow Gold · EF-VVS Diamonds',
     availability: 'Available with IGI Certificate',
     image: '/images/diamond-ring.jpg',
@@ -228,8 +218,8 @@ export const PIECES = [
     craftsmanship:
       'Set in strong 18K gold prongs with full diamond weight deducted from gold weight. Every diamond set includes an independent IGI lab certificate.',
     estimator: {
-      defaultRate: 5915,
-      rateLabel: '18K Gold Rate (₹/g)',
+      rateKey: 'gold18k',
+      rateLabel: '18K Varanasi Rate (₹/g)',
       makingPerGram: 1250,
       stoneFlat: 54000,
       builds: [
@@ -253,7 +243,6 @@ export const PIECES = [
     categoryLabel: '999 Silver & Puja',
     purity: '999 Pure Silver',
     weightRange: '350g - 650g (Set)',
-    approxPrice: 'Approx. ₹44,000 - ₹82,000',
     finish: 'Hand-Embossed Floral Border',
     availability: 'Ready in Velvet Gift Box',
     image: '/images/silver-puja.jpg',
@@ -263,7 +252,7 @@ export const PIECES = [
     craftsmanship:
       'Made from 999 fine silver sheet with sturdy rolled edges and traditional embossed lotus work. Comes packed in a dark green velvet presentation box.',
     estimator: {
-      defaultRate: 94,
+      rateKey: 'silver999',
       rateLabel: '999 Silver Rate (₹/g)',
       makingPerGram: 28,
       stoneFlat: 0,
@@ -288,7 +277,6 @@ export const PIECES = [
     categoryLabel: 'Kundan & Polki',
     purity: '22K Gold Base',
     weightRange: '42g - 58g Net Gold',
-    approxPrice: 'Approx. ₹3.9L - ₹5.3L',
     finish: 'Hand-Set Kundan & Enamel',
     availability: 'Made to Order (12 Days)',
     image: '/images/kundan-polki.jpg',
@@ -298,8 +286,8 @@ export const PIECES = [
     craftsmanship:
       'Flexible link construction lets the collar curve neatly around the neck without sticking out at the sides.',
     estimator: {
-      defaultRate: 7230,
-      rateLabel: '22K Gold Rate (₹/g)',
+      rateKey: 'gold22k',
+      rateLabel: '22K Varanasi Rate (₹/g)',
       makingPerGram: 1120,
       stoneFlat: 32000,
       builds: [
@@ -323,7 +311,6 @@ export const PIECES = [
     categoryLabel: 'Bridal Sets',
     purity: '22K 916 HUID',
     weightRange: '88g - 130g (Suite)',
-    approxPrice: 'Approx. ₹7.4L - ₹10.9L',
     finish: 'Classic Yellow Gold & Ruby Accents',
     availability: 'In Store & Custom Orders',
     image: '/images/hero-bridal.jpg',
@@ -333,8 +320,8 @@ export const PIECES = [
     craftsmanship:
       'Crafted as a matching wedding set so the gold tone, bead spacing, and ruby highlights match cleanly across every piece.',
     estimator: {
-      defaultRate: 7230,
-      rateLabel: '22K Gold Rate (₹/g)',
+      rateKey: 'gold22k',
+      rateLabel: '22K Varanasi Rate (₹/g)',
       makingPerGram: 890,
       stoneFlat: 8500,
       builds: [
@@ -358,7 +345,6 @@ export const PIECES = [
     categoryLabel: 'Bangles & Kadas',
     purity: '22K 916 HUID',
     weightRange: '30g - 46g (Combo)',
-    approxPrice: 'Approx. ₹2.5L - ₹3.8L',
     finish: 'Satin & Diamond-Cut Gold',
     availability: 'Available in Showroom',
     image: '/images/green-salon-table.jpg',
@@ -368,8 +354,8 @@ export const PIECES = [
     craftsmanship:
       'Double-walled bangle profile engineered for everyday office and household wear without easy denting.',
     estimator: {
-      defaultRate: 7230,
-      rateLabel: '22K Gold Rate (₹/g)',
+      rateKey: 'gold22k',
+      rateLabel: '22K Varanasi Rate (₹/g)',
       makingPerGram: 840,
       stoneFlat: 0,
       builds: [
@@ -386,3 +372,31 @@ export const PIECES = [
     ],
   },
 ];
+
+export function getPieceRate(piece, rates) {
+  const key = piece?.estimator?.rateKey || 'gold22k';
+  return Number(rates?.[key]) || 0;
+}
+
+function formatCompactInr(amount) {
+  if (amount >= 100000) {
+    return `₹${(amount / 100000).toFixed(1)}L`;
+  }
+  return `₹${Math.round(amount / 1000) * 1000 > 0 ? (Math.round(amount / 1000) * 1000).toLocaleString('en-IN') : amount.toLocaleString('en-IN')}`;
+}
+
+export function formatApproxPriceRange(piece, rates) {
+  const rate = getPieceRate(piece, rates);
+  const builds = piece?.estimator?.builds || [];
+  if (!rate || builds.length === 0) return '';
+
+  const calcTotal = (grams) => {
+    const subtotal =
+      grams * rate + grams * piece.estimator.makingPerGram + piece.estimator.stoneFlat;
+    return Math.round(subtotal * 1.03);
+  };
+
+  const low = calcTotal(builds[0].grams);
+  const high = calcTotal(builds[builds.length - 1].grams);
+  return `Approx. ${formatCompactInr(low)} - ${formatCompactInr(high)}`;
+}

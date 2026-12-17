@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { PIECES, SHOWROOM_INFO } from '../data/jewellery';
+import {
+  PIECES,
+  SHOWROOM_INFO,
+  formatApproxPriceRange,
+  getPieceRate,
+} from '../data/jewellery';
+import { useRates } from '../context/RatesContext';
 import { useTray } from '../context/TrayContext';
 
 const FINISH_OPTIONS_MAP = {
@@ -16,6 +22,7 @@ export default function PieceDetailPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const piece = PIECES.find((p) => p.slug === slug) || PIECES[0];
+  const { rates } = useRates();
   const { hasInTray, upsertTrayItem, setDrawerOpen } = useTray();
 
   const galleryImages = [piece.image];
@@ -31,15 +38,19 @@ export default function PieceDetailPage() {
 
   const [selectedBuildIdx, setSelectedBuildIdx] = useState(1);
   const [selectedFinish, setSelectedFinish] = useState(finishOptions[0]);
-  const [metalRate, setMetalRate] = useState(piece.estimator.defaultRate);
+  const liveDefaultRate = getPieceRate(piece, rates);
+  const [metalRate, setMetalRate] = useState(liveDefaultRate);
 
   useEffect(() => {
     document.title = `${piece.name} | Akshat Jewellers, Pandeypur`;
     setSelectedImg(0);
     setSelectedBuildIdx(1);
     setSelectedFinish((FINISH_OPTIONS_MAP[piece.category] || ['Standard Showroom Finish'])[0]);
-    setMetalRate(piece.estimator.defaultRate);
   }, [piece]);
+
+  useEffect(() => {
+    setMetalRate(getPieceRate(piece, rates));
+  }, [piece, rates]);
 
   const currentImg = galleryImages[selectedImg] || galleryImages[0];
   const saved = hasInTray(piece.slug);
@@ -298,7 +309,7 @@ export default function PieceDetailPage() {
                   </h3>
                   <div className="jewel-card-meta tabular" style={{ marginBottom: 0 }}>
                     <span>{item.weightRange}</span>
-                    <strong>{item.approxPrice}</strong>
+                    <strong>{formatApproxPriceRange(item, rates)}</strong>
                   </div>
                 </div>
               </article>

@@ -1,0 +1,19 @@
+{
+  "city": "Varanasi",
+  "state": "Uttar Pradesh",
+  "currency": "INR",
+  "unit": "per gram",
+  "date": "2026-12-17",
+  "updatedAt": "2026-12-17T13:53:37.071Z",
+  "source": "Varanasi Bullion Reference (UP)",
+  "gold24k": 12779,
+  "gold22k": 11714,
+  "gold18k": 9584,
+  "silver999": 165,
+  "changePct": {
+    "gold24k": -0.09,
+    "gold22k": -0.09,
+    "gold18k": -0.09,
+    "silver999": 0
+  }
+}

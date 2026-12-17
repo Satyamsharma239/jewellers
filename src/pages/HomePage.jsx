@@ -1,5 +1,11 @@
 import { Link } from 'react-router-dom';
-import { CATEGORY_TILES, PIECES, SHOWROOM_INFO } from '../data/jewellery';
+import {
+  CATEGORY_TILES,
+  PIECES,
+  SHOWROOM_INFO,
+  formatApproxPriceRange,
+} from '../data/jewellery';
+import { useRates } from '../context/RatesContext';
 import { useTray } from '../context/TrayContext';
 import HallmarkGuide from '../components/HallmarkGuide';
 import InvoiceSpecimen from '../components/InvoiceSpecimen';
@@ -22,9 +28,43 @@ const LOCAL_REVIEWS = [
   },
 ];
 
+function formatChange(pct) {
+  if (!pct) return 'Unchanged today';
+  const sign = pct > 0 ? '+' : '';
+  return `${sign}${pct}% today`;
+}
+
 export default function HomePage() {
+  const { rates, refreshing, refreshRates } = useRates();
   const { hasInTray, toggleTrayItem } = useTray();
   const featuredPieces = [PIECES[7], PIECES[6], PIECES[8], PIECES[2]];
+
+  const rateCards = [
+    {
+      label: '24K Pure Gold (999)',
+      perGram: `₹${rates.gold24k.toLocaleString('en-IN')} / g`,
+      perUnit: `₹${(rates.gold24k * 10).toLocaleString('en-IN')} / 10g`,
+      change: rates.changePct?.gold24k || 0,
+    },
+    {
+      label: '22K Jewellery Gold (916)',
+      perGram: `₹${rates.gold22k.toLocaleString('en-IN')} / g`,
+      perUnit: `₹${(rates.gold22k * 10).toLocaleString('en-IN')} / 10g`,
+      change: rates.changePct?.gold22k || 0,
+    },
+    {
+      label: '18K Diamond Gold (750)',
+      perGram: `₹${rates.gold18k.toLocaleString('en-IN')} / g`,
+      perUnit: `₹${(rates.gold18k * 10).toLocaleString('en-IN')} / 10g`,
+      change: rates.changePct?.gold18k || 0,
+    },
+    {
+      label: '999 Pure Silver',
+      perGram: `₹${rates.silver999.toLocaleString('en-IN')} / g`,
+      perUnit: `₹${(rates.silver999 * 1000).toLocaleString('en-IN')} / kg`,
+      change: rates.changePct?.silver999 || 0,
+    },
+  ];
 
   return (
     <>
@@ -83,7 +123,51 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Shop by Category */}
+      {/* 2. Daily Varanasi (UP) Live Rate Board */}
+      <section className="section section-sand" style={{ paddingBlock: '2.25rem' }}>
+        <div className="container">
+          <div className="rate-board-head">
+            <div>
+              <h2 className="section-title" style={{ fontSize: 'clamp(1.45rem, 2.4vw, 1.9rem)' }}>
+                Today&apos;s Gold &amp; Silver Rate — {rates.city}, {rates.state}
+              </h2>
+              <p style={{ fontSize: '0.85rem', color: 'var(--ink-muted)', marginTop: '0.25rem' }}>
+                Reference date: {rates.date} · {rates.source} (confirm live counter rate before billing)
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-outline"
+              style={{ padding: '0.52rem 1rem', fontSize: '0.84rem' }}
+              onClick={refreshRates}
+              disabled={refreshing}
+            >
+              {refreshing ? 'Refreshing Rates…' : 'Refresh Live Rate'}
+            </button>
+          </div>
+
+          <div className="live-rates-board tabular">
+            {rateCards.map((item) => (
+              <div className="live-rate-card" key={item.label}>
+                <div className="live-rate-label">{item.label}</div>
+                <div className="live-rate-main">{item.perGram}</div>
+                <div className="live-rate-sub">
+                  <span>{item.perUnit}</span>
+                  <span
+                    className={`rate-delta ${
+                      item.change > 0 ? 'is-up' : item.change < 0 ? 'is-down' : ''
+                    }`}
+                  >
+                    {formatChange(item.change)}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Shop by Category */}
       <section className="section section-white">
         <div className="container">
           <div className="section-head">
@@ -152,7 +236,7 @@ export default function HomePage() {
                     <p className="jewel-card-note">{piece.shortNote}</p>
                     <div className="jewel-card-meta tabular">
                       <span>{piece.weightRange}</span>
-                      <strong>{piece.approxPrice}</strong>
+                      <strong>{formatApproxPriceRange(piece, rates)}</strong>
                     </div>
                     <div className="jewel-card-actions">
                       <Link

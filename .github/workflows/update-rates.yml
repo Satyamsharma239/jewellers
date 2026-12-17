@@ -1,0 +1,38 @@
+name: Update Varanasi Gold & Silver Rates
+
+on:
+  schedule:
+    # Twice daily: ~9:15 AM IST and ~3:15 PM IST
+    - cron: '45 3 * * *'
+    - cron: '45 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch latest Varanasi, UP bullion rates
+        run: node scripts/update-rates.mjs
+
+      - name: Commit and push updated rates.json
+        run: |
+          if git diff --quiet public/data/rates.json; then
+            echo "No rate changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/rates.json
+          git commit -m "chore(rates): update Varanasi gold and silver rates"
+          git push

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { PIECES, SHOWROOM_INFO } from '../data/jewellery';
+import { useRates } from '../context/RatesContext';
 import { useTray } from '../context/TrayContext';
 
 const ROUTE_TITLES = {
@@ -11,9 +12,21 @@ const ROUTE_TITLES = {
   '/visit': 'Visit Store | Akshat Jewellers, Amarnath Katra, Pandeypur',
 };
 
+function formatDateBadge(dateStr) {
+  if (!dateStr) return 'Today';
+  const parsed = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
 export default function Layout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [copiedList, setCopiedList] = useState(false);
+  const { rates, refreshing, refreshRates } = useRates();
   const { trayItems, drawerOpen, setDrawerOpen, removeTrayItem } = useTray();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -77,21 +90,35 @@ export default function Layout({ children }) {
       <div className="top-strip">
         <div className="container top-strip-inner">
           <div className="rate-group tabular">
-            <span>
-              24K Gold: <strong>{SHOWROOM_INFO.ratesNote.gold24k}</strong>
+            <span className="rate-city-tag">
+              {rates.city} (UP) · {formatDateBadge(rates.date)}
             </span>
             <span>
-              22K (916): <strong>{SHOWROOM_INFO.ratesNote.gold22k}</strong>
+              24K: <strong>₹{rates.gold24k.toLocaleString('en-IN')}/g</strong>
             </span>
             <span>
-              Silver (999): <strong>{SHOWROOM_INFO.ratesNote.silver999}</strong>
+              22K (916): <strong>₹{rates.gold22k.toLocaleString('en-IN')}/g</strong>
             </span>
-            <span style={{ opacity: 0.72 }}>(Indicative rate, confirm at counter)</span>
+            <span>
+              18K: <strong>₹{rates.gold18k.toLocaleString('en-IN')}/g</strong>
+            </span>
+            <span>
+              Silver: <strong>₹{rates.silver999.toLocaleString('en-IN')}/g</strong>
+            </span>
+            <button
+              type="button"
+              className="rate-refresh-btn"
+              onClick={refreshRates}
+              disabled={refreshing}
+              title="Refresh live Varanasi rate"
+            >
+              {refreshing ? 'Updating…' : 'Refresh'}
+            </button>
           </div>
           <div className="top-location">
             <a href={SHOWROOM_INFO.phoneHref}>{SHOWROOM_INFO.phoneDisplay}</a>
-            <span>Amarnath Katra, Pandeypur, Varanasi</span>
-            <Link to="/visit">Store Timings &amp; Map</Link>
+            <span>Amarnath Katra, Pandeypur</span>
+            <Link to="/visit">Map</Link>
           </div>
         </div>
       </div>
@@ -233,7 +260,7 @@ export default function Layout({ children }) {
 
           <div className="footer-bottom">
             <span>&copy; 2026 Akshat Jewellers, Pandeypur, Varanasi.</span>
-            <span>100% BIS 916 HUID Hallmarked Jewellery</span>
+            <span>Daily Varanasi (UP) Reference Rates · 100% BIS 916 HUID</span>
           </div>
         </div>
       </footer>

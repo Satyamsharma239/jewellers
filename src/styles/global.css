@@ -138,6 +138,30 @@ ul, ol {
   font-weight: 600;
 }
 
+.rate-city-tag {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.rate-refresh-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-sm);
+  color: #FFFFFF;
+  padding: 0.14rem 0.5rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.rate-refresh-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.rate-refresh-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
 .top-location {
   display: flex;
   align-items: center;
@@ -1386,7 +1410,68 @@ textarea.field-control {
   transform: translateY(-2px);
 }
 
+.rate-board-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.live-rates-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.live-rate-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.05rem 1.15rem;
+}
+
+.live-rate-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.live-rate-main {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--green-brand);
+  margin-top: 0.25rem;
+}
+
+.live-rate-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.rate-delta.is-up {
+  color: #1B6B3A;
+  font-weight: 600;
+}
+
+.rate-delta.is-down {
+  color: #8F2B2B;
+  font-weight: 600;
+}
+
 @media (max-width: 1080px) {
+  .live-rates-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .category-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1430,6 +1515,10 @@ textarea.field-control {
 }
 
 @media (max-width: 600px) {
+  .live-rates-board {
+    grid-template-columns: 1fr;
+  }
+
   .category-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
