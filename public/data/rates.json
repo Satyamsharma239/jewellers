@@ -3,8 +3,8 @@
   "state": "Uttar Pradesh",
   "currency": "INR",
   "unit": "per gram",
-  "date": "2026-12-25",
-  "updatedAt": "2026-12-25T16:52:12.337Z",
+  "date": "2026-12-26",
+  "updatedAt": "2026-12-26T10:36:33.621Z",
   "source": "Varanasi Bullion Reference (UP)",
   "gold24k": 12741,
   "gold22k": 11679,
@@ -14,6 +14,6 @@
     "gold24k": 0.22,
     "gold22k": 0.21,
     "gold18k": 0.22,
-    "silver999": 3.13
+    "silver999": 0
   }
 }
