@@ -4,16 +4,16 @@
   "currency": "INR",
   "unit": "per gram",
   "date": "2026-12-29",
-  "updatedAt": "2026-12-28T20:20:42.763Z",
+  "updatedAt": "2026-12-29T11:38:12.716Z",
   "source": "Varanasi Bullion Reference (UP)",
-  "gold24k": 12610,
-  "gold22k": 11559,
-  "gold18k": 9458,
-  "silver999": 160,
+  "gold24k": 12730,
+  "gold22k": 11669,
+  "gold18k": 9548,
+  "silver999": 165,
   "changePct": {
-    "gold24k": -1.03,
-    "gold22k": -1.03,
-    "gold18k": -1.03,
-    "silver999": 0
+    "gold24k": 0.95,
+    "gold22k": 0.95,
+    "gold18k": 0.95,
+    "silver999": 3.13
   }
 }
